@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Hola, {{ session['username'] }}</h2>
+
+<!-- Formulario para nueva tarea -->
+<div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white">Agregar nueva tarea</div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('dashboard') }}">
+            <div class="mb-3">
+                <label for="title" class="form-label">Título</label>
+                <input type="text" name="title" id="title" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Descripción</label>
+                <textarea name="description" id="description" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Agregar</button>
+        </form>
+    </div>
+</div>
+
+<!-- Lista de tareas -->
+<h3>Tus tareas</h3>
+
+{% if tasks %}
+<table class="table table-striped align-middle shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Título</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task['title'] }}</td>
+            <td>{{ task['description'] }}</td>
+            <td>
+                {% if task['completed'] %}
+                    <span class="badge bg-success">Completada</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pendiente</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('edit_task', task_id=task['id']) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a href="{{ url_for('delete_task', task_id=task['id']) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar esta tarea?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">Aún no tienes tareas.</div>
+{% endif %}
+{% endblock %}

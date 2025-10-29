@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Tareas Públicas</h2>
+
+{% if tasks %}
+<div class="list-group">
+    {% for task in tasks %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <h5>{{ task['title'] }}</h5>
+                <p class="mb-1 text-muted">{{ task['description'] or 'Sin descripción' }}</p>
+            </div>
+            {% if task['completed'] %}
+                <span class="badge bg-success">Completada</span>
+            {% else %}
+                <span class="badge bg-danger">Pendiente</span>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-secondary">No hay tareas registradas.</div>
+{% endif %}
+{% endblock %}
